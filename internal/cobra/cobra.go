@@ -32,6 +32,7 @@ func newRootCmd() *cobra.Command {
 	}
 
 	root.AddCommand(newVersionCmd())
+	root.AddCommand(newInitCmd())
 
 	return root
 }
@@ -42,6 +43,18 @@ func newVersionCmd() *cobra.Command {
 		Short: "show version information",
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			return cli.Version(cmd.OutOrStdout())
+		},
+	}
+
+	return cmd
+}
+
+func newInitCmd() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "init",
+		Short: "initialises a new quest directory",
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			return cli.Init(cmd.OutOrStdout())
 		},
 	}
 

@@ -9,3 +9,6 @@ It is a place to work, and it can be used to keep a record of your past work top
 When the quest is finished, quest removes the disposable parts and keeps the rest.
 
 quest is in early development and it is not usable yet.
+
+## TODO:
+- "quest init" needs a title arg for the slug generation
