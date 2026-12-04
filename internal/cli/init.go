@@ -18,7 +18,7 @@ func Init(out io.Writer, title, epicDir string) error {
 	case l > MaxTitleBytes:
 		return fmt.Errorf("title too long, max is %d bytes, got %d", MaxTitleBytes, len(title))
 	case l == 0:
-		return fmt.Errorf("missing title")
+		return fmt.Errorf("empty title")
 	}
 
 	slog.Info("init call", "title", title, "epicDir", epicDir)

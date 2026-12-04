@@ -70,6 +70,7 @@ func newInitCmd() *cobra.Command {
 	}
 
 	cmd.Flags().String("title", "", "the title of the quest")
+	cmd.MarkFlagRequired("title")
 	cmd.Flags().String("epic", ".", "the epic directory")
 
 	return cmd
