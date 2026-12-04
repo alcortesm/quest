@@ -11,4 +11,5 @@ When the quest is finished, quest removes the disposable parts and keeps the res
 quest is in early development and it is not usable yet.
 
 ## TODO:
-- "quest init" needs a title arg for the slug generation
+- "quest init" needs optional flag for epic dir
+- "quest init" knows how to read default epic dir from config

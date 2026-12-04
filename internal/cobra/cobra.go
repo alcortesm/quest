@@ -1,6 +1,7 @@
 package cobra
 
 import (
+	"fmt"
 	"io"
 
 	"github.com/spf13/cobra"
@@ -54,9 +55,16 @@ func newInitCmd() *cobra.Command {
 		Use:   "init",
 		Short: "initialises a new quest directory",
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			return cli.Init(cmd.OutOrStdout())
+			title, err := cmd.Flags().GetString("title")
+			if err != nil {
+				return fmt.Errorf("missing --title")
+			}
+
+			return cli.Init(cmd.OutOrStdout(), title)
 		},
 	}
+
+	cmd.Flags().String("title", "", "the title of the quest")
 
 	return cmd
 }
