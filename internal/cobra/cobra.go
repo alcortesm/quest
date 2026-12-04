@@ -57,14 +57,20 @@ func newInitCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			title, err := cmd.Flags().GetString("title")
 			if err != nil {
-				return fmt.Errorf("missing --title")
+				return fmt.Errorf("getting title flag: %v", err)
 			}
 
-			return cli.Init(cmd.OutOrStdout(), title)
+			epicDir, err := cmd.Flags().GetString("epic")
+			if err != nil {
+				return fmt.Errorf("getting epic flag: %v", err)
+			}
+
+			return cli.Init(cmd.OutOrStdout(), title, epicDir)
 		},
 	}
 
 	cmd.Flags().String("title", "", "the title of the quest")
+	cmd.Flags().String("epic", ".", "the epic directory")
 
 	return cmd
 }
